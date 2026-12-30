@@ -37,9 +37,8 @@ void main() {
       mockRoomsCollection = MockCollectionReference();
       mockUuid = MockUuid();
 
-      when(
-        () => mockFirestore.collection('rooms'),
-      ).thenReturn(mockRoomsCollection);
+      when(() => mockFirestore.collection('rooms'))
+          .thenReturn(mockRoomsCollection);
 
       service = MatchmakingService(
         firestore: mockFirestore,
@@ -51,9 +50,8 @@ void main() {
     test('createPrivateRoom creates room with 6-char join code', () async {
       final mockDocRef = MockDocumentReference();
       when(() => mockUuid.v4()).thenReturn('fake-uuid-1234');
-      when(
-        () => mockRoomsCollection.doc('fake-uuid-1234'),
-      ).thenReturn(mockDocRef);
+      when(() => mockRoomsCollection.doc('fake-uuid-1234'))
+          .thenReturn(mockDocRef);
       when(() => mockDocRef.set(any())).thenAnswer((_) async => {});
 
       final roomId = await service.createPrivateRoom('user1', 'Player 1');
@@ -65,10 +63,7 @@ void main() {
 
       expect(savedData['id'], 'fake-uuid-1234');
       expect(savedData['joinCode'], hasLength(6));
-      expect(
-        savedData['joinCode'],
-        matches(RegExp(r'^[A-Z0-9]+$')),
-      );
+      expect(savedData['joinCode'], matches(RegExp(r'^[A-Z0-9]+$')));
       expect(savedData['hostId'], 'user1');
       expect(savedData['players'][0]['id'], 'user1');
       expect(savedData['players'][0]['displayName'], 'Player 1');
@@ -89,9 +84,8 @@ void main() {
         players: [const Player(id: 'host1', displayName: 'Host Player')],
       );
 
-      when(
-        () => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'),
-      ).thenReturn(mockQuery1);
+      when(() => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'))
+          .thenReturn(mockQuery1);
       when(() => mockQuery1.limit(1)).thenReturn(mockQuery2);
       when(() => mockQuery2.get()).thenAnswer((_) async => mockSnapshot);
       when(() => mockSnapshot.docs).thenReturn([mockDocSnapshot]);
@@ -121,18 +115,13 @@ void main() {
       final mockQuery2 = MockQuery();
       final mockSnapshot = MockQuerySnapshot();
 
-      when(
-        () => mockRoomsCollection.where('joinCode', isEqualTo: 'WRONG'),
-      ).thenReturn(mockQuery1);
+      when(() => mockRoomsCollection.where('joinCode', isEqualTo: 'WRONG'))
+          .thenReturn(mockQuery1);
       when(() => mockQuery1.limit(1)).thenReturn(mockQuery2);
       when(() => mockQuery2.get()).thenAnswer((_) async => mockSnapshot);
       when(() => mockSnapshot.docs).thenReturn([]);
 
-      final result = await service.joinRoomByCode(
-        'wrong',
-        'user2',
-        'Player 2',
-      );
+      final result = await service.joinRoomByCode('wrong', 'user2', 'Player 2');
 
       expect(result, isNull);
     });
@@ -152,9 +141,8 @@ void main() {
         players: [const Player(id: 'host1', displayName: 'Host Player')],
       );
 
-      when(
-        () => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'),
-      ).thenReturn(mockQuery1);
+      when(() => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'))
+          .thenReturn(mockQuery1);
       when(() => mockQuery1.limit(1)).thenReturn(mockQuery2);
       when(() => mockQuery2.get()).thenAnswer((_) async => mockSnapshot);
       when(() => mockSnapshot.docs).thenReturn([mockDocSnapshot]);
@@ -187,9 +175,8 @@ void main() {
         ),
       );
 
-      when(
-        () => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'),
-      ).thenReturn(mockQuery1);
+      when(() => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'))
+          .thenReturn(mockQuery1);
       when(() => mockQuery1.limit(1)).thenReturn(mockQuery2);
       when(() => mockQuery2.get()).thenAnswer((_) async => mockSnapshot);
       when(() => mockSnapshot.docs).thenReturn([mockDocSnapshot]);
@@ -222,9 +209,8 @@ void main() {
         ],
       );
 
-      when(
-        () => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'),
-      ).thenReturn(mockQuery1);
+      when(() => mockRoomsCollection.where('joinCode', isEqualTo: 'ABC123'))
+          .thenReturn(mockQuery1);
       when(() => mockQuery1.limit(1)).thenReturn(mockQuery2);
       when(() => mockQuery2.get()).thenAnswer((_) async => mockSnapshot);
       when(() => mockSnapshot.docs).thenReturn([mockDocSnapshot]);

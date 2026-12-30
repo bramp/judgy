@@ -134,35 +134,22 @@ final _router = GoRouter(
     FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
   ],
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
-    GoRoute(
-      path: '/login',
-      builder: (context, state) => const LoginScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
     GoRoute(
       path: '/game/local',
       builder: (context, state) => const GameScreen(),
     ),
     GoRoute(
       path: '/game/online/:roomId',
-      builder: (context, state) => OnlineGameScreen(
-        roomId: state.pathParameters['roomId']!,
-      ),
+      builder: (context, state) =>
+          OnlineGameScreen(roomId: state.pathParameters['roomId']!),
     ),
-    GoRoute(
-      path: '/join',
-      builder: (context, state) => const JoinGameScreen(),
-    ),
+    GoRoute(path: '/join', builder: (context, state) => const JoinGameScreen()),
     GoRoute(
       path: '/settings',
-      builder: (context, state) => const Scaffold(
-        body: Center(
-          child: SettingsDialog(),
-        ),
-      ),
+      builder: (context, state) =>
+          const Scaffold(body: Center(child: SettingsDialog())),
     ),
   ],
 );
@@ -170,7 +157,7 @@ final _router = GoRouter(
 /// Main app shell for Judgy.
 class JudgyApp extends StatelessWidget {
   /// Root application widget that wires router, theming, and global overlays.
-  const JudgyApp({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

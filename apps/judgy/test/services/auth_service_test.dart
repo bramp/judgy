@@ -24,9 +24,8 @@ void main() {
 
     // Stub authStateChanges to return an empty stream to avoid hanging
     // or errors taking place during AuthService initialization
-    when(
-      () => mockFirebaseAuth.authStateChanges(),
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => mockFirebaseAuth.authStateChanges())
+        .thenAnswer((_) => const Stream.empty());
 
     authService = AuthService(
       firebaseAuth: mockFirebaseAuth,
@@ -37,9 +36,8 @@ void main() {
   group('AuthService', () {
     test('signInAnonymously calls FirebaseAuth.signInAnonymously', () async {
       final mockCredential = MockUserCredential();
-      when(
-        () => mockFirebaseAuth.signInAnonymously(),
-      ).thenAnswer((_) async => mockCredential);
+      when(() => mockFirebaseAuth.signInAnonymously())
+          .thenAnswer((_) async => mockCredential);
 
       final result = await authService.signInAnonymously();
 

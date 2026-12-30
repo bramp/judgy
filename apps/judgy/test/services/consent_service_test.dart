@@ -49,9 +49,8 @@ void main() {
       'setAnalyticsConsent saves preference and notifies listeners',
       () async {
         when(() => mockPrefs.getBool('analytics_consent')).thenReturn(null);
-        when(
-          () => mockPrefs.setBool(any(), value: any(named: 'value')),
-        ).thenAnswer((_) async => {});
+        when(() => mockPrefs.setBool(any(), value: any(named: 'value')))
+            .thenAnswer((_) async => {});
 
         final service = ConsentService(mockPrefs, debugOverride: false);
         var notified = false;
@@ -59,9 +58,8 @@ void main() {
 
         await service.setAnalyticsConsent(allowed: true);
 
-        verify(
-          () => mockPrefs.setBool('analytics_consent', value: true),
-        ).called(1);
+        verify(() => mockPrefs.setBool('analytics_consent', value: true))
+            .called(1);
         expect(service.analyticsAllowed, isTrue);
         expect(notified, isTrue);
       },

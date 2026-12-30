@@ -13,14 +13,13 @@ import 'package:uuid/uuid.dart';
 /// All clients receive real-time updates via Firestore snapshot listeners.
 class OnlineGameEngine extends ChangeNotifier {
   /// Creates an [OnlineGameEngine].
-  OnlineGameEngine({
+  new({
     required this.localPlayerId,
-    required DeckService deckService,
+    required this._deckService,
     FirebaseFirestore? firestore,
     Uuid? uuid,
     Random? random,
-  }) : _deckService = deckService,
-       _firestore = firestore ?? FirebaseFirestore.instance,
+  }) : _firestore = firestore ?? FirebaseFirestore.instance,
        _uuid = uuid ?? const Uuid(),
        _rnd = random ?? Random();
 
@@ -134,9 +133,7 @@ class OnlineGameEngine extends ChangeNotifier {
     // Remove card from hand.
     final updatedPlayers = _currentRoom!.players.map((p) {
       if (p.id == localPlayerId) {
-        return p.copyWith(
-          hand: p.hand.where((c) => c.id != card.id).toList(),
-        );
+        return p.copyWith(hand: p.hand.where((c) => c.id != card.id).toList());
       }
       return p;
     }).toList();

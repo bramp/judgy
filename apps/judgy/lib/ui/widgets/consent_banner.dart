@@ -11,7 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// because it is strictly necessary for the app to function.
 class ConsentBanner extends StatefulWidget {
   /// Creates a [ConsentBanner].
-  const ConsentBanner({super.key});
+  const new({super.key});
 
   @override
   State<ConsentBanner> createState() => _ConsentBannerState();
@@ -47,10 +47,7 @@ class _ConsentBannerState extends State<ConsentBanner> {
               children: [
                 Row(
                   children: [
-                    const Text(
-                      '🍪',
-                      style: TextStyle(fontSize: 24),
-                    ),
+                    const Text('🍪', style: TextStyle(fontSize: 24)),
                     const SizedBox(width: 8),
                     Text(
                       'We value your privacy',
@@ -136,7 +133,7 @@ class _ConsentBannerState extends State<ConsentBanner> {
 }
 
 class _ConsentRow extends StatelessWidget {
-  const _ConsentRow({
+  const new({
     required this.title,
     required this.value,
     this.description,
@@ -165,20 +162,14 @@ class _ConsentRow extends StatelessWidget {
             children: [
               Text(title, style: theme.textTheme.bodyMedium),
               if (description is String)
-                Text(
-                  description! as String,
-                  style: theme.textTheme.bodySmall,
-                )
+                Text(description! as String, style: theme.textTheme.bodySmall)
               else if (description is Widget)
                 description! as Widget,
             ],
           ),
         ),
         const SizedBox(width: 12),
-        Switch(
-          value: value,
-          onChanged: enabled ? onChanged : null,
-        ),
+        Switch(value: value, onChanged: enabled ? onChanged : null),
       ],
     );
   }

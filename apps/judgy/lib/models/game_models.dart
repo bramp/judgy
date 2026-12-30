@@ -7,7 +7,7 @@ import 'package:judgy/models/bot_personality.dart';
 // since it's redundant in Dart. Just "Card", "Player", etc.
 class CardModel {
   /// Creates a [CardModel].
-  const CardModel({
+  const new({
     required this.id,
     required this.text,
     required this.type,
@@ -16,7 +16,7 @@ class CardModel {
   });
 
   /// Creates a [CardModel] from a JSON map.
-  factory CardModel.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CardModel(
       id: json['id'] as String,
       text: json['text'] as String,
@@ -65,7 +65,7 @@ enum CardType {
 /// Represents a player in the game. Can be a human or an AI bot.
 class Player {
   /// Creates a [Player].
-  const Player({
+  const new({
     required this.id,
     required this.displayName,
     this.isBot = false,
@@ -75,7 +75,7 @@ class Player {
   });
 
   /// Creates a [Player] from a JSON map.
-  factory Player.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Player(
       id: json['id'] as String,
       displayName: json['displayName'] as String,
@@ -147,13 +147,10 @@ class Player {
 /// Represents a single played card from a player.
 class PlayedCard {
   /// Creates a [PlayedCard].
-  const PlayedCard({
-    required this.playerId,
-    required this.card,
-  });
+  const new({required this.playerId, required this.card});
 
   /// Creates a [PlayedCard] from a JSON map.
-  factory PlayedCard.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return PlayedCard(
       playerId: json['playerId'] as String,
       card: CardModel.fromJson(json['card'] as Map<String, dynamic>),
@@ -168,17 +165,14 @@ class PlayedCard {
 
   /// Converts this [PlayedCard] to a JSON map.
   Map<String, dynamic> toJson() {
-    return {
-      'playerId': playerId,
-      'card': card.toJson(),
-    };
+    return {'playerId': playerId, 'card': card.toJson()};
   }
 }
 
 /// Represents the current round of play.
 class Round {
   /// Creates a [Round].
-  const Round({
+  const new({
     required this.id,
     required this.judgeId,
     this.currentAdjective,
@@ -187,7 +181,7 @@ class Round {
   });
 
   /// Creates a [Round] from a JSON map.
-  factory Round.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return Round(
       id: json['id'] as String,
       judgeId: json['judgeId'] as String,
@@ -271,7 +265,7 @@ enum GameStatus {
 /// Represents the top-level game room and state.
 class GameRoom {
   /// Creates a [GameRoom].
-  const GameRoom({
+  const new({
     required this.id,
     required this.joinCode,
     required this.hostId,
@@ -283,7 +277,7 @@ class GameRoom {
   });
 
   /// Creates a [GameRoom] from a JSON map.
-  factory GameRoom.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return GameRoom(
       id: json['id'] as String,
       joinCode: json['joinCode'] as String,

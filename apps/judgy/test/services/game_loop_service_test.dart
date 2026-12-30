@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:judgy/services/game_loop_service.dart';
@@ -28,9 +29,8 @@ void main() {
       mockRoomsCollection = MockCollectionReference();
       mockDocRef = MockDocumentReference();
 
-      when(
-        () => mockFirestore.collection('rooms'),
-      ).thenReturn(mockRoomsCollection);
+      when(() => mockFirestore.collection('rooms'))
+          .thenReturn(mockRoomsCollection);
       when(() => mockRoomsCollection.doc('test-room')).thenReturn(mockDocRef);
 
       service = GameLoopService(firestore: mockFirestore);
@@ -51,13 +51,11 @@ void main() {
 
     test('startGame updates room status if loaded', () async {
       final mockDocRef = MockDocumentReference();
-      when(
-        () => mockFirestore.collection('rooms'),
-      ).thenReturn(mockRoomsCollection);
+      when(() => mockFirestore.collection('rooms'))
+          .thenReturn(mockRoomsCollection);
       when(() => mockRoomsCollection.doc('test-room')).thenReturn(mockDocRef);
-      when(
-        () => mockDocRef.snapshots(),
-      ).thenAnswer((_) => const Stream.empty());
+      when(() => mockDocRef.snapshots())
+          .thenAnswer((_) => const Stream.empty());
       when(() => mockDocRef.update(any())).thenAnswer((_) async => {});
 
       final service = GameLoopService(firestore: mockFirestore);

@@ -7,13 +7,10 @@ import 'package:uuid/uuid.dart';
 /// Service for matchmaking operations: creating and joining game rooms.
 class MatchmakingService {
   /// Creates a [MatchmakingService].
-  MatchmakingService({
-    FirebaseFirestore? firestore,
-    Uuid? uuid,
-    Random? random,
-  }) : _firestore = firestore ?? FirebaseFirestore.instance,
-       _uuid = uuid ?? const Uuid(),
-       _random = random ?? Random.secure();
+  new({FirebaseFirestore? firestore, Uuid? uuid, Random? random})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _uuid = uuid ?? const Uuid(),
+      _random = random ?? Random.secure();
 
   final FirebaseFirestore _firestore;
   final Uuid _uuid;
@@ -42,10 +39,7 @@ class MatchmakingService {
     final roomId = _uuid.v4();
     final joinCode = _generateJoinCode();
 
-    final hostPlayer = Player(
-      id: hostId,
-      displayName: hostDisplayName,
-    );
+    final hostPlayer = Player(id: hostId, displayName: hostDisplayName);
 
     final room = GameRoom(
       id: roomId,
@@ -89,10 +83,7 @@ class MatchmakingService {
     // If already in room, just return the roomId.
     if (roomData.players.any((p) => p.id == userId)) return roomId;
 
-    final newPlayer = Player(
-      id: userId,
-      displayName: displayName,
-    );
+    final newPlayer = Player(id: userId, displayName: displayName);
 
     final updatedPlayers = List<Player>.from(roomData.players)..add(newPlayer);
     final updatedRoom = roomData.copyWith(players: updatedPlayers);
