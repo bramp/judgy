@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 /// Screen for joining an existing online game by entering a join code.
 class JoinGameScreen extends StatefulWidget {
   /// Creates a [JoinGameScreen].
-  const JoinGameScreen({super.key});
+  const new({super.key});
 
   @override
   State<JoinGameScreen> createState() => _JoinGameScreenState();

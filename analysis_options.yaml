@@ -6,8 +6,18 @@ include: package:very_good_analysis/analysis_options.yaml
 # Only disable a rule when there is a clear, documented justification.
 
 analyzer:
+  errors:
+    # Temporary workaround until migrating to package:material_ui
+    # (see https://github.com/bramp/judgy/issues/7).
+    deprecated_member_use: ignore
   # Integration and service tests currently rely on mocked sealed SDK types.
   # Exclude these test paths from analyzer until test doubles are refactored.
   exclude:
     - apps/judgy/test/**
     - apps/judgy/integration_test/**
+
+linter:
+  rules:
+    # Temporary workaround until migrating to package:material_ui
+    # (see https://github.com/bramp/judgy/issues/7).
+    migrate_design_widgets: false

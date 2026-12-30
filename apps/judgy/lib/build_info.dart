@@ -11,7 +11,7 @@
 ///   --dart-define=BUILD_DATE="$BUILD_DATE"
 /// ```
 class BuildInfo {
-  const BuildInfo._();
+  const new _();
 
   /// The Git commit hash of the build.
   static const String commitHash = String.fromEnvironment(

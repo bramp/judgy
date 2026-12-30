@@ -9,7 +9,7 @@ import 'package:provider/provider.dart';
 /// Screen widget for home flow.
 class HomeScreen extends StatelessWidget {
   /// Creates a [HomeScreen].
-  const HomeScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +50,7 @@ class HomeScreen extends StatelessWidget {
                 child: const Text('Login'),
               )
             else ...[
-              Text(
-                'Signed in as: $user',
-              ),
+              Text('Signed in as: $user'),
               TextButton(
                 onPressed: authService.signOut,
                 child: const Text('Sign out'),

@@ -6,16 +6,14 @@ import 'package:provider/provider.dart';
 /// Screen widget for login flow.
 class LoginScreen extends StatelessWidget {
   /// Creates a [LoginScreen].
-  const LoginScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     final authService = context.watch<AuthService>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login'),
-      ),
+      appBar: AppBar(title: const Text('Login')),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(16),

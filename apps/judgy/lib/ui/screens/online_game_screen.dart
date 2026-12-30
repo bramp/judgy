@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 /// game board once the game starts.
 class OnlineGameScreen extends StatelessWidget {
   /// Creates an [OnlineGameScreen].
-  const OnlineGameScreen({required this.roomId, super.key});
+  const new({required this.roomId, super.key});
 
   /// The Firestore room ID to connect to.
   final String roomId;
@@ -37,7 +37,7 @@ class OnlineGameScreen extends StatelessWidget {
 }
 
 class _OnlineGameContent extends StatelessWidget {
-  const _OnlineGameContent();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +45,7 @@ class _OnlineGameContent extends StatelessWidget {
     final room = engine.currentRoom;
 
     if (room == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (room.status == GameStatus.lobby) {
@@ -59,7 +57,7 @@ class _OnlineGameContent extends StatelessWidget {
 }
 
 class _LobbyView extends StatelessWidget {
-  const _LobbyView({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final OnlineGameEngine engine;
   final GameRoom room;
@@ -90,10 +88,7 @@ class _LobbyView extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    const Text(
-                      'Join Code',
-                      style: TextStyle(fontSize: 16),
-                    ),
+                    const Text('Join Code', style: TextStyle(fontSize: 16)),
                     const SizedBox(height: 8),
                     SelectableText(
                       room.joinCode,
@@ -107,9 +102,7 @@ class _LobbyView extends StatelessWidget {
                     TextButton.icon(
                       onPressed: () {
                         unawaited(
-                          Clipboard.setData(
-                            ClipboardData(text: room.joinCode),
-                          ),
+                          Clipboard.setData(ClipboardData(text: room.joinCode)),
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Code copied!')),
@@ -128,10 +121,7 @@ class _LobbyView extends StatelessWidget {
             // Player List
             Text(
               'Players (${room.players.length})',
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -177,10 +167,7 @@ class _LobbyView extends StatelessWidget {
               const Text(
                 'Waiting for host to start...',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontStyle: FontStyle.italic,
-                ),
+                style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic),
               ),
           ],
         ),
@@ -190,7 +177,7 @@ class _LobbyView extends StatelessWidget {
 }
 
 class _GameView extends StatelessWidget {
-  const _GameView({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final OnlineGameEngine engine;
   final GameRoom room;
@@ -254,7 +241,7 @@ class _GameView extends StatelessWidget {
 }
 
 class _BoardArea extends StatelessWidget {
-  const _BoardArea({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final OnlineGameEngine engine;
   final GameRoom room;
@@ -281,9 +268,8 @@ class _BoardArea extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   round.currentAdjective!.text,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: Colors.white,
-                  ),
+                  style: Theme.of(context).textTheme.headlineMedium
+                      ?.copyWith(color: Colors.white),
                 ),
               ),
             ),
@@ -304,10 +290,7 @@ class _BoardArea extends StatelessWidget {
                   : (amIJudge
                         ? 'Select the winning card!'
                         : 'Judge is deciding...'),
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Wrap(
@@ -358,7 +341,7 @@ class _BoardArea extends StatelessWidget {
 }
 
 class _PlayerHand extends StatelessWidget {
-  const _PlayerHand({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final OnlineGameEngine engine;
   final GameRoom room;
@@ -413,10 +396,7 @@ class _PlayerHand extends StatelessWidget {
                           width: 100,
                           padding: const EdgeInsets.all(8),
                           child: Center(
-                            child: Text(
-                              card.text,
-                              textAlign: TextAlign.center,
-                            ),
+                            child: Text(card.text, textAlign: TextAlign.center),
                           ),
                         ),
                       ),

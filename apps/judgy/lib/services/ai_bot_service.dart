@@ -5,8 +5,7 @@ import 'package:firebase_ai/firebase_ai.dart';
 import 'package:judgy/models/game_models.dart';
 
 class AIBotService {
-  AIBotService({TemplateGenerativeModel? templateModel})
-    : _templateModel = templateModel;
+  new({this._templateModel});
 
   final TemplateGenerativeModel? _templateModel;
 

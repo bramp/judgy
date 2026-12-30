@@ -17,7 +17,7 @@ Future<void> showSettingsDialog(BuildContext context) {
 /// A dialog containing app info and privacy settings.
 class SettingsDialog extends StatelessWidget {
   /// Creates a [SettingsDialog].
-  const SettingsDialog({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,9 +50,7 @@ class SettingsDialog extends StatelessWidget {
                   const ListTile(
                     leading: Icon(Icons.style),
                     title: Text('Judgy'),
-                    subtitle: Text(
-                      'An Apples-to-Apples inspired party game.',
-                    ),
+                    subtitle: Text('An Apples-to-Apples inspired party game.'),
                   ),
                   ListTile(
                     leading: const Icon(Icons.tag),
@@ -73,11 +71,9 @@ class SettingsDialog extends StatelessWidget {
                     ),
                     onTap: () {
                       Navigator.of(context).pop();
-                      unawaited(
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const DeckSettingsScreen(),
-                          ),
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const DeckSettingsScreen(),
                         ),
                       );
                     },
@@ -114,7 +110,7 @@ class SettingsDialog extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, required this.theme});
+  const new({required this.title, required this.theme});
 
   final String title;
   final ThemeData theme;

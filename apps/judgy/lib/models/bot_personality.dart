@@ -1,7 +1,7 @@
 /// Data model for botpersonality entities.
 class BotPersonality {
   /// Creates a [BotPersonality].
-  const BotPersonality({
+  const new({
     required this.id,
     required this.name,
     required this.role,
@@ -9,7 +9,7 @@ class BotPersonality {
   });
 
   /// Creates a [BotPersonality] from a JSON map.
-  factory BotPersonality.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return BotPersonality(
       id: json['id'] as String,
       name: json['name'] as String,
@@ -33,11 +33,6 @@ class BotPersonality {
 
   /// Converts this [BotPersonality] to a JSON map.
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'role': role,
-      'description': description,
-    };
+    return {'id': id, 'name': name, 'role': role, 'description': description};
   }
 }

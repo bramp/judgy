@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:judgy/models/bot_personality.dart';
@@ -13,13 +14,10 @@ import 'package:uuid/uuid.dart';
 /// Data model for localgameengine entities.
 class LocalGameEngine extends ChangeNotifier {
   /// Documents this public API member.
-  LocalGameEngine(
-    this._analyticsService,
-    this._deckService, {
-    AIBotService? aiService,
-  }) : _aiService = aiService ?? AIBotService(),
-       _rnd = Random(),
-       _uuid = const Uuid();
+  new(this._analyticsService, this._deckService, {AIBotService? aiService})
+    : _aiService = aiService ?? AIBotService(),
+      _rnd = Random(),
+      _uuid = const Uuid();
 
   final AnalyticsService _analyticsService;
   final DeckService _deckService;
@@ -49,9 +47,7 @@ class LocalGameEngine extends ChangeNotifier {
     _unusedAdjectives = List.from(_allAdjectives)..shuffle(_rnd);
     _unusedNouns = List.from(_allNouns)..shuffle(_rnd);
 
-    final jsonString = await rootBundle.loadString(
-      'assets/data/bots.json',
-    );
+    final jsonString = await rootBundle.loadString('assets/data/bots.json');
     final jsonList = jsonDecode(jsonString) as List<dynamic>;
 
     final allPersonas = jsonList
@@ -173,9 +169,7 @@ class LocalGameEngine extends ChangeNotifier {
     // Remove card from hand
     final newPlayers = _room!.players.map((p) {
       if (p.id == playerId) {
-        return p.copyWith(
-          hand: p.hand.where((c) => c.id != card.id).toList(),
-        );
+        return p.copyWith(hand: p.hand.where((c) => c.id != card.id).toList());
       }
       return p;
     }).toList();

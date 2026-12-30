@@ -32,11 +32,8 @@ void main() {
   );
   final testAdjectives = List.generate(
     10,
-    (i) => CardModel(
-      id: 'adj$i',
-      text: 'Adjective $i',
-      type: CardType.adjective,
-    ),
+    (i) =>
+        CardModel(id: 'adj$i', text: 'Adjective $i', type: CardType.adjective),
   );
 
   late MockFirebaseFirestore mockFirestore;
@@ -85,9 +82,7 @@ void main() {
     snapshotController.add(makeSnapshot(room));
   }
 
-  OnlineGameEngine createEngine({
-    String localPlayerId = 'player1',
-  }) {
+  OnlineGameEngine createEngine({String localPlayerId = 'player1'}) {
     return OnlineGameEngine(
       localPlayerId: localPlayerId,
       deckService: mockDeckService,
@@ -106,21 +101,18 @@ void main() {
     snapshotController =
         StreamController<DocumentSnapshot<Map<String, dynamic>>>();
 
-    when(
-      () => mockFirestore.collection('rooms'),
-    ).thenReturn(mockRoomsCollection);
+    when(() => mockFirestore.collection('rooms'))
+        .thenReturn(mockRoomsCollection);
     when(() => mockRoomsCollection.doc('test-room')).thenReturn(mockDocRef);
-    when(
-      () => mockDocRef.snapshots(),
-    ).thenAnswer((_) => snapshotController.stream);
+    when(() => mockDocRef.snapshots())
+        .thenAnswer((_) => snapshotController.stream);
     when(() => mockDocRef.update(any())).thenAnswer((_) async {});
     when(() => mockDocRef.delete()).thenAnswer((_) async {});
     when(() => mockUuid.v4()).thenReturn('mock-uuid');
 
     when(() => mockDeckService.getActiveNouns()).thenReturn(testNouns);
-    when(
-      () => mockDeckService.getActiveAdjectives(),
-    ).thenReturn(testAdjectives);
+    when(() => mockDeckService.getActiveAdjectives())
+        .thenReturn(testAdjectives);
   });
 
   tearDown(() {
@@ -206,10 +198,7 @@ void main() {
         final engine = createEngine(localPlayerId: 'player1');
         engine.listenToRoom('test-room');
         emitRoom(
-          makeRoom(
-            hostId: 'player1',
-            status: GameStatus.playersPlaying,
-          ),
+          makeRoom(hostId: 'player1', status: GameStatus.playersPlaying),
         );
         await Future<void>.delayed(Duration.zero);
 
@@ -257,20 +246,12 @@ void main() {
           ),
           players: [
             const Player(id: 'player1', displayName: 'Player 1', hand: []),
-            Player(
-              id: 'player2',
-              displayName: 'Player 2',
-              hand: [testCard],
-            ),
+            Player(id: 'player2', displayName: 'Player 2', hand: [testCard]),
             Player(
               id: 'player3',
               displayName: 'Player 3',
               hand: [
-                const CardModel(
-                  id: 'n1',
-                  text: 'Noun 1',
-                  type: CardType.noun,
-                ),
+                const CardModel(id: 'n1', text: 'Noun 1', type: CardType.noun),
               ],
             ),
           ],
@@ -322,12 +303,7 @@ void main() {
                 text: 'Adjective 0',
                 type: CardType.adjective,
               ),
-              playedCards: [
-                PlayedCard(
-                  playerId: 'player2',
-                  card: testCard,
-                ),
-              ],
+              playedCards: [PlayedCard(playerId: 'player2', card: testCard)],
             ),
             players: [
               const Player(id: 'player1', displayName: 'Player 1', hand: []),
@@ -352,9 +328,8 @@ void main() {
             const CardModel(id: 'n1', text: 'Noun 1', type: CardType.noun),
           );
 
-          final captured = verify(
-            () => mockDocRef.update(captureAny()),
-          ).captured;
+          final captured = verify(() => mockDocRef.update(captureAny()))
+              .captured;
           final data = captured.first as Map<String, dynamic>;
           expect(data['status'], 'judging');
         },
@@ -400,19 +375,11 @@ void main() {
             playedCards: [
               const PlayedCard(
                 playerId: 'player2',
-                card: CardModel(
-                  id: 'n0',
-                  text: 'Noun 0',
-                  type: CardType.noun,
-                ),
+                card: CardModel(id: 'n0', text: 'Noun 0', type: CardType.noun),
               ),
               const PlayedCard(
                 playerId: 'player3',
-                card: CardModel(
-                  id: 'n1',
-                  text: 'Noun 1',
-                  type: CardType.noun,
-                ),
+                card: CardModel(id: 'n1', text: 'Noun 1', type: CardType.noun),
               ),
             ],
           ),
@@ -482,11 +449,7 @@ void main() {
             playedCards: const [
               PlayedCard(
                 playerId: 'player2',
-                card: CardModel(
-                  id: 'n0',
-                  text: 'Noun 0',
-                  type: CardType.noun,
-                ),
+                card: CardModel(id: 'n0', text: 'Noun 0', type: CardType.noun),
               ),
             ],
             winningPlayerId: 'player2',
@@ -497,11 +460,8 @@ void main() {
               displayName: 'Player 1',
               hand: List.generate(
                 6,
-                (i) => CardModel(
-                  id: 'h1_$i',
-                  text: 'H1 $i',
-                  type: CardType.noun,
-                ),
+                (i) =>
+                    CardModel(id: 'h1_$i', text: 'H1 $i', type: CardType.noun),
               ),
             ),
             Player(
@@ -510,11 +470,8 @@ void main() {
               score: 1,
               hand: List.generate(
                 6,
-                (i) => CardModel(
-                  id: 'h2_$i',
-                  text: 'H2 $i',
-                  type: CardType.noun,
-                ),
+                (i) =>
+                    CardModel(id: 'h2_$i', text: 'H2 $i', type: CardType.noun),
               ),
             ),
             Player(
@@ -522,11 +479,8 @@ void main() {
               displayName: 'Player 3',
               hand: List.generate(
                 6,
-                (i) => CardModel(
-                  id: 'h3_$i',
-                  text: 'H3 $i',
-                  type: CardType.noun,
-                ),
+                (i) =>
+                    CardModel(id: 'h3_$i', text: 'H3 $i', type: CardType.noun),
               ),
             ),
           ],
@@ -573,12 +527,7 @@ void main() {
       test('cannot advance when not in scoring state', () async {
         final engine = createEngine(localPlayerId: 'player1');
         engine.listenToRoom('test-room');
-        emitRoom(
-          makeRoom(
-            hostId: 'player1',
-            status: GameStatus.judging,
-          ),
-        );
+        emitRoom(makeRoom(hostId: 'player1', status: GameStatus.judging));
         await Future<void>.delayed(Duration.zero);
 
         await engine.nextRound();
@@ -601,9 +550,7 @@ void main() {
         final players = data['players'] as List<dynamic>;
         expect(players.length, 2);
         expect(
-          players.every(
-            (p) => (p as Map<String, dynamic>)['id'] != 'player2',
-          ),
+          players.every((p) => (p as Map<String, dynamic>)['id'] != 'player2'),
           isTrue,
         );
 
@@ -630,9 +577,7 @@ void main() {
         emitRoom(
           makeRoom(
             hostId: 'player1',
-            players: const [
-              Player(id: 'player1', displayName: 'Player 1'),
-            ],
+            players: const [Player(id: 'player1', displayName: 'Player 1')],
           ),
         );
         await Future<void>.delayed(Duration.zero);

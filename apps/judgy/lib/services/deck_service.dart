@@ -7,7 +7,7 @@ import 'package:judgy/utils/deck_parser.dart';
 /// Service for deck operations.
 class DeckService extends ChangeNotifier {
   /// Documents this public API member.
-  DeckService(this._preferencesService);
+  new(this._preferencesService);
 
   final PreferencesService _preferencesService;
 
@@ -196,10 +196,7 @@ class DeckService extends ChangeNotifier {
 
   void _savePaths() {
     // ignore: discarded_futures, Preferences are set optimistically
-    _preferencesService.setStringList(
-      _categoriesKey,
-      _enabledPaths.toList(),
-    );
+    _preferencesService.setStringList(_categoriesKey, _enabledPaths.toList());
   }
 
   /// Documents this public API member.

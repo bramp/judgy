@@ -30,10 +30,7 @@ void main() {
       final service = AnalyticsService(mockConsentService);
 
       // Should exit early because analyticsAllowed is false.
-      expect(
-        () => service.logEvent(name: 'test_event'),
-        returnsNormally,
-      );
+      expect(() => service.logEvent(name: 'test_event'), returnsNormally);
     });
   });
 }

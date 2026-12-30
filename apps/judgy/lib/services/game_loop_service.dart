@@ -5,7 +5,7 @@ import 'package:judgy/models/game_models.dart';
 /// Service for gameloop operations.
 class GameLoopService extends ChangeNotifier {
   /// Documents this public API member.
-  GameLoopService({FirebaseFirestore? firestore})
+  new({FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;
@@ -49,9 +49,7 @@ class GameLoopService extends ChangeNotifier {
   Future<void> beginJudging() async {
     if (_roomId == null || _currentRoom == null) return;
 
-    final updatedRoom = _currentRoom!.copyWith(
-      status: GameStatus.judging,
-    );
+    final updatedRoom = _currentRoom!.copyWith(status: GameStatus.judging);
     await _firestore
         .collection('rooms')
         .doc(_roomId)

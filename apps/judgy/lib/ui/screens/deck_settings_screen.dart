@@ -8,7 +8,7 @@ import 'package:provider/provider.dart';
 /// allowing users to enable/disable them individually or by group.
 class DeckSettingsScreen extends StatefulWidget {
   /// Creates a [DeckSettingsScreen].
-  const DeckSettingsScreen({super.key});
+  const new({super.key});
 
   @override
   State<DeckSettingsScreen> createState() => _DeckSettingsScreenState();
@@ -83,16 +83,11 @@ class _DeckSettingsScreenState extends State<DeckSettingsScreen> {
     final deckService = context.watch<DeckService>();
 
     if (!deckService.isInitialized) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Card Deck Settings'),
-        elevation: 0,
-      ),
+      appBar: AppBar(title: const Text('Card Deck Settings'), elevation: 0),
       body: ListView(
         children: [
           // ── Adjectives Section ──────────────────────────
@@ -135,11 +130,7 @@ class _DeckSettingsScreenState extends State<DeckSettingsScreen> {
                     category,
                   ),
                   onSubcategoryToggle: (subcategory, {required isEnabled}) =>
-                      _toggleNounSubcategory(
-                        category,
-                        subcategory,
-                        isEnabled,
-                      ),
+                      _toggleNounSubcategory(category, subcategory, isEnabled),
                   onGroupToggle: ({required isEnabled}) =>
                       _toggleCategoryGroup(category, isEnabled),
                 ),
@@ -153,7 +144,7 @@ class _DeckSettingsScreenState extends State<DeckSettingsScreen> {
 
 /// A section header for grouping categories by type.
 class _CategorySection extends StatelessWidget {
-  const _CategorySection({
+  const new({
     required this.title,
     required this.icon,
     required this.theme,
@@ -194,7 +185,7 @@ class _CategorySection extends StatelessWidget {
 
 /// A tile for toggling a single category.
 class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
+  const new({
     required this.title,
     required this.isEnabled,
     required this.isPartial,
@@ -223,7 +214,7 @@ class _CategoryTile extends StatelessWidget {
 /// This section is always expanded to avoid accidental toggles when users
 /// are trying to reveal nested items.
 class _NounCategoryGroup extends StatelessWidget {
-  const _NounCategoryGroup({
+  const new({
     required this.category,
     required this.subcategories,
     required this.subCategoryStatus,
@@ -285,10 +276,7 @@ class _NounCategoryGroup extends StatelessWidget {
                     ),
                     onChanged: (value) {
                       if (value != null) {
-                        onSubcategoryToggle(
-                          subcategory,
-                          isEnabled: value,
-                        );
+                        onSubcategoryToggle(subcategory, isEnabled: value);
                       }
                     },
                   ),

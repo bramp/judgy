@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:judgy/services/deck_service.dart';
@@ -45,9 +46,8 @@ nc-things_objects,Things,Objects
     setUp(() {
       mockPrefs = MockPreferencesService();
       when(() => mockPrefs.getStringList(any())).thenReturn(null);
-      when(
-        () => mockPrefs.setStringList(any(), any()),
-      ).thenAnswer((_) async => {});
+      when(() => mockPrefs.setStringList(any(), any()))
+          .thenAnswer((_) async => {});
 
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMessageHandler('flutter/assets', (ByteData? message) async {
@@ -62,9 +62,8 @@ nc-things_objects,Things,Objects
               );
             } else if (key.contains('adjective_categories.csv')) {
               return ByteData.view(
-                Uint8List.fromList(
-                  utf8.encode(mockAdjectiveCategoriesCsv),
-                ).buffer,
+                Uint8List.fromList(utf8.encode(mockAdjectiveCategoriesCsv))
+                    .buffer,
               );
             } else if (key.contains('noun_categories.csv')) {
               return ByteData.view(
@@ -86,10 +85,7 @@ nc-things_objects,Things,Objects
       await deckService.init();
 
       expect(deckService.isInitialized, isTrue);
-      expect(
-        deckService.adjectiveCategories,
-        containsAll(['Cool', 'Bad']),
-      );
+      expect(deckService.adjectiveCategories, containsAll(['Cool', 'Bad']));
       expect(
         deckService.nounCategoryMap.keys,
         containsAll(['Animals', 'Things']),
@@ -122,20 +118,15 @@ nc-things_objects,Things,Objects
       expect(activeAdjectives.first.text, 'Terrible');
 
       // Should save to preferences
-      verify(
-        () => mockPrefs.setStringList('enabled_categories', any()),
-      ).called(1);
+      verify(() => mockPrefs.setStringList('enabled_categories', any()))
+          .called(1);
     });
 
     test('toggling noun subcategories filters active cards', () async {
       await deckService.init();
 
       // Disable 'Mammals' in 'Animals'
-      deckService.toggleNounSubcategory(
-        'Animals',
-        'Mammals',
-        isEnabled: false,
-      );
+      deckService.toggleNounSubcategory('Animals', 'Mammals', isEnabled: false);
 
       expect(
         deckService.isNounSubcategoryEnabled('Animals', 'Mammals'),

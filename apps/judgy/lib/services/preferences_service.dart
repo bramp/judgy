@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// storage depend on this rather than constructing their own instance.
 class PreferencesService {
   /// Documents this public API member.
-  PreferencesService(this._prefs);
+  new(this._prefs);
 
   final SharedPreferences _prefs;
 

@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 /// Screen widget for game flow.
 class GameScreen extends StatelessWidget {
   /// Creates a [GameScreen].
-  const GameScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class GameScreen extends StatelessWidget {
 }
 
 class _GameScreenContent extends StatelessWidget {
-  const _GameScreenContent();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +102,7 @@ class _GameScreenContent extends StatelessWidget {
 }
 
 class _BoardArea extends StatelessWidget {
-  const _BoardArea({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final LocalGameEngine engine;
   final GameRoom room;
@@ -129,9 +129,8 @@ class _BoardArea extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   round.currentAdjective!.text,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: Colors.white,
-                  ),
+                  style: Theme.of(context).textTheme.headlineMedium
+                      ?.copyWith(color: Colors.white),
                 ),
               ),
             ),
@@ -203,7 +202,7 @@ class _BoardArea extends StatelessWidget {
 }
 
 class _PlayerHand extends StatelessWidget {
-  const _PlayerHand({required this.engine, required this.room});
+  const new({required this.engine, required this.room});
 
   final LocalGameEngine engine;
   final GameRoom room;
@@ -255,10 +254,7 @@ class _PlayerHand extends StatelessWidget {
                           width: 100,
                           padding: const EdgeInsets.all(8),
                           child: Center(
-                            child: Text(
-                              card.text,
-                              textAlign: TextAlign.center,
-                            ),
+                            child: Text(card.text, textAlign: TextAlign.center),
                           ),
                         ),
                       ),
@@ -277,7 +273,7 @@ class _PlayerHand extends StatelessWidget {
 /// Provider for circular state.
 class CircularProvider extends StatelessWidget {
   /// Creates a [CircularProvider].
-  const CircularProvider({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

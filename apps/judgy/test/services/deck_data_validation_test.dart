@@ -87,11 +87,7 @@ void main() {
           isNotEmpty,
           reason: 'Noun row missing category_id: $row',
         );
-        expect(
-          noun,
-          isNotEmpty,
-          reason: 'Noun row missing noun text: $row',
-        );
+        expect(noun, isNotEmpty, reason: 'Noun row missing noun text: $row');
         expect(
           nounCategoryIds.contains(categoryId),
           isTrue,
